@@ -3,14 +3,19 @@
 
 <section class="hero">
   <div class="container hero-inner">
-    <h1 class="reveal" style="transition-delay: 60ms">
+    <p class="eyebrow reveal" style="transition-delay: 40ms">
+      <span class="dot"></span> Local-first · for macOS &amp; Linux
+    </p>
+
+    <h1 class="reveal" style="transition-delay: 90ms">
       A daily work log built for <span class="hl">humans.</span>
     </h1>
 
-    <p class="lede reveal" style="transition-delay: 120ms">
+    <p class="lede reveal" style="transition-delay: 150ms">
       100% offline. No cloud. Just your tasks and notes, stored in a single file on your computer.
     </p>
-    <p class="cta-note reveal" style="transition-delay: 220ms">
+
+    <p class="cta-note reveal" style="transition-delay: 210ms">
       Free · Notarized · Apple Silicon &amp; Intel
     </p>
   </div>
@@ -18,34 +23,44 @@
 
 <style>
   .hero {
-    padding: 60px 0 48px;
+    position: relative;
+    padding: clamp(56px, 9vw, 96px) 0 clamp(40px, 5vw, 56px);
     text-align: center;
   }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .eyebrow {
+    margin-bottom: 22px;
+    padding: 7px 14px 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+    backdrop-filter: blur(6px);
+  }
   h1 {
-    font-size: clamp(36px, 5.6vw, 60px);
+    font-size: clamp(38px, 6vw, 64px);
     font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.035em;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    max-width: 16ch;
   }
   .hl {
     color: var(--accent);
   }
   .lede {
-    max-width: 1000px;
+    max-width: 620px;
     margin: 22px auto 0;
     font-size: clamp(16px, 2.2vw, 19px);
+    line-height: 1.6;
     color: var(--text-muted);
   }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 34px;
-  }
   .cta-note {
-    margin-top: 14px;
+    margin-top: 26px;
     font-size: 13px;
+    letter-spacing: 0.01em;
     color: var(--text-faint);
   }
 </style>

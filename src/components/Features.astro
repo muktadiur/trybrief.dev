@@ -3,40 +3,53 @@ const features = [
   {
     title: "Daily checklist",
     body: "Add, check off, drag to reorder. Unfinished tasks carry to tomorrow, keeping their original date.",
+    icon: `<rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M8 12.2l2.6 2.6L16 9.2"/>`,
   },
   {
     title: "Per-day notes",
     body: "Context, blockers, and links, right next to the day's work.",
+    icon: `<path d="M4 20l1-4L15.5 5.5a2 2 0 0 1 3 3L8 19z"/><path d="M13.5 7.5l3 3"/>`,
   },
   {
     title: "Month report",
     body: "Copy as Markdown, or export a clean PDF to hand off.",
+    icon: `<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h5"/>`,
   },
   {
     title: "Invoicing",
     body: "Turn a month into a client invoice — per-client rate, currency, cadence, and terms.",
+    icon: `<path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9.5 8h5M9.5 12h5"/>`,
   },
   {
     title: "Earnings",
     body: "Billable, hours, and trends — by month or financial year, with CSV export.",
+    icon: `<path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-3.5 3 3L20 8"/>`,
   },
   {
     title: "Local-first & private",
     body: "One SQLite file on your machine. Optional at-rest encryption.",
+    icon: `<path d="M12 3l7 3v5.5c0 4.3-3 7.2-7 8.5-4-1.3-7-4.2-7-8.5V6z"/><path d="M9.2 12l2 2 3.6-3.8"/>`,
   },
 ];
 ---
 
 <section class="section features" id="features">
   <div class="container">
-    <h2 class="reveal">What's inside</h2>
-    <div class="list">
+    <div class="section-head reveal">
+      <h2>What's inside</h2>
+      <p>Everything you need to log the work — and nothing that gets in the way.</p>
+    </div>
+
+    <div class="grid">
       {
-        features.map((f) => (
-          <div class="row reveal">
+        features.map((f, i) => (
+          <article class="card reveal" style={`transition-delay: ${i * 60}ms`}>
+            <span class="ic">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
+            </span>
             <h3>{f.title}</h3>
             <p>{f.body}</p>
-          </div>
+          </article>
         ))
       }
     </div>
@@ -47,42 +60,54 @@ const features = [
   .features {
     border-top: 1px solid var(--border);
   }
-  .features > .container > h2 {
-    font-size: clamp(26px, 3.6vw, 36px);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.14;
-    margin-bottom: 40px;
-  }
-  .list {
+  .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    column-gap: 48px;
-    row-gap: 0;
+    gap: 18px;
   }
-  .row {
-    padding: 26px 0;
-    border-top: 1px solid var(--border);
+  .card {
+    padding: 26px 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease), background 0.25s var(--ease);
   }
-  .row h3 {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+  .ic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .card h3 {
+    margin-top: 18px;
     font-size: 17px;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
-  .row p {
-    margin-top: 7px;
+  .card p {
+    margin-top: 8px;
     font-size: 15px;
     line-height: 1.6;
     color: var(--text-muted);
-    max-width: 32ch;
   }
   @media (max-width: 900px) {
-    .list {
+    .grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  @media (max-width: 600px) {
-    .list {
+  @media (max-width: 560px) {
+    .grid {
       grid-template-columns: 1fr;
     }
   }

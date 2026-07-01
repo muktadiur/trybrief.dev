@@ -3,8 +3,8 @@
 
 <section class="section showcase">
   <div class="container">
-    <div class="row reveal">
-      <div class="copy">
+    <div class="row">
+      <div class="copy reveal">
         <p class="eyebrow"><span class="dot"></span> Get paid</p>
         <h2>Your log becomes the invoice.</h2>
         <p class="body">
@@ -14,7 +14,7 @@
         </p>
       </div>
 
-      <div class="visual">
+      <div class="visual reveal" style="transition-delay: 120ms">
         <div class="mini invoice">
           <div class="inv-strip"></div>
           <div class="inv-body">
@@ -47,7 +47,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 56px;
+    gap: clamp(40px, 6vw, 72px);
   }
   .copy h2 {
     margin-top: 16px;
@@ -57,24 +57,43 @@
     line-height: 1.14;
   }
   .copy .body {
-    margin-top: 16px;
+    margin-top: 18px;
     color: var(--text-muted);
     font-size: 16px;
+    line-height: 1.65;
     max-width: 46ch;
   }
 
   .visual {
+    position: relative;
     display: flex;
     justify-content: center;
+  }
+  .visual::before {
+    content: "";
+    position: absolute;
+    inset: 4% 12%;
+    background: radial-gradient(
+      60% 60% at 50% 40%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 70%
+    );
+    filter: blur(44px);
+    opacity: 0.45;
+    z-index: -1;
   }
   .mini {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
     width: 100%;
     max-width: 400px;
+    transition: transform 0.3s var(--ease);
+  }
+  .mini:hover {
+    transform: translateY(-4px);
   }
   .inv-strip {
     height: 8px;
@@ -155,7 +174,7 @@
   @media (max-width: 860px) {
     .row {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 40px;
     }
   }
 </style>

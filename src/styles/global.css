@@ -19,13 +19,16 @@
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --on-accent: #1a1105;
 
-  --shadow-lg: 0 40px 120px -40px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 2px 8px -3px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 18px 50px -24px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 40px 120px -40px rgba(0, 0, 0, 0.7);
+  --ring: 0 0 0 1px var(--border);
 
   --radius: 14px;
   --radius-sm: 10px;
   --radius-lg: 22px;
   --maxw: 1120px;
+  --maxw-narrow: 780px;
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -34,12 +37,12 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #ffffff;
+  --bg: #fdfdfc;
   --bg-2: #f7f7f5;
   --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --border: #eaebee;
-  --border-strong: #d9dce1;
+  --surface-2: #f6f7f9;
+  --border: #ebecef;
+  --border-strong: #dcdfe4;
   --text: #12161c;
   --text-muted: #59636f;
   --text-faint: #8b939e;
@@ -49,8 +52,9 @@
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --on-accent: #ffffff;
 
-  --shadow-lg: 0 40px 90px -40px rgba(20, 24, 34, 0.28);
-  --shadow-md: 0 18px 44px -24px rgba(20, 24, 34, 0.22);
+  --shadow-sm: 0 2px 8px -4px rgba(20, 24, 34, 0.18);
+  --shadow-md: 0 18px 44px -24px rgba(20, 24, 34, 0.2);
+  --shadow-lg: 0 40px 90px -40px rgba(20, 24, 34, 0.26);
 }
 
 *,
@@ -63,16 +67,27 @@
 
 html {
   scroll-behavior: smooth;
+  /* keep anchored sections clear of the sticky nav */
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(
+      900px 520px at 50% -260px,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* soft glows bleed slightly past the layout; keep them from creating a
+     horizontal scrollbar on narrow screens */
+  overflow-x: clip;
   transition: background 0.3s var(--ease), color 0.3s var(--ease);
 }
 
@@ -87,10 +102,21 @@ img {
 ::selection {
   background: color-mix(in srgb, var(--accent) 32%, transparent);
 }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
 
+/* Layout container */
 .container {
   width: 100%;
-  padding: 0 5em;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(22px, 5vw, 40px);
+}
+.container.narrow {
+  max-width: var(--maxw-narrow);
 }
 
 /* Eyebrow label */
@@ -110,9 +136,6 @@ img {
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
-:root[data-theme="light"] .eyebrow {
-  color: var(--accent-2);
-}
 
 /* Buttons */
 .btn {
@@ -127,7 +150,8 @@ img {
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: transform 0.06s var(--ease), background 0.15s var(--ease), border-color 0.15s var(--ease);
+  transition: transform 0.12s var(--ease), background 0.15s var(--ease),
+    border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 .btn:active {
   transform: translateY(1px);
@@ -135,9 +159,14 @@ img {
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 28px -14px color-mix(in srgb, var(--accent) 75%, transparent);
 }
 .btn-primary:hover {
   background: var(--accent-2);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 34px -14px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 .btn-ghost {
   background: transparent;
@@ -151,11 +180,11 @@ img {
 
 /* Section rhythm */
 .section {
-  padding: 100px 0;
+  padding: clamp(72px, 9vw, 116px) 0;
 }
 .section-head {
   max-width: 660px;
-  margin: 0 auto 60px;
+  margin: 0 auto clamp(40px, 5vw, 60px);
   text-align: center;
 }
 .section-head h2 {
@@ -173,8 +202,8 @@ img {
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -184,12 +213,6 @@ img {
 @media (max-width: 640px) {
   body {
     font-size: 16px;
-  }
-  .container {
-    padding: 0 20px;
-  }
-  .section {
-    padding: 76px 0;
   }
 }
 

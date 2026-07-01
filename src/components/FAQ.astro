@@ -23,6 +23,7 @@ const faqs = [
   <div class="container narrow">
     <div class="section-head reveal">
       <h2>Questions, answered.</h2>
+      <p>Everything else you might be wondering about Brief.</p>
     </div>
 
     <div class="faq-list reveal">
@@ -46,15 +47,14 @@ const faqs = [
 </section>
 
 <style>
-  .narrow {
-    max-width: 1024px;
-    margin-inline: auto;
-  }
   .faq-list {
-    border-top: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
   }
-  .faq-item {
-    border-bottom: 1px solid var(--border);
+  .faq-item + .faq-item {
+    border-top: 1px solid var(--border);
   }
   .faq-q {
     display: flex;
@@ -62,23 +62,27 @@ const faqs = [
     justify-content: space-between;
     gap: 16px;
     width: 100%;
-    padding: 22px 4px;
+    padding: 20px 22px;
     background: transparent;
     border: none;
     color: var(--text);
     font-family: inherit;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 500;
     text-align: left;
     cursor: pointer;
+    transition: color 0.15s var(--ease), background 0.15s var(--ease);
   }
   .faq-q:hover {
-    color: var(--accent-2);
+    background: var(--surface-2);
   }
   .chev {
     flex-shrink: 0;
     color: var(--text-faint);
-    transition: transform 0.25s var(--ease);
+    transition: transform 0.28s var(--ease), color 0.15s var(--ease);
+  }
+  .faq-item.open .faq-q {
+    color: var(--accent-2);
   }
   .faq-item.open .chev {
     transform: rotate(180deg);
@@ -87,7 +91,7 @@ const faqs = [
   .faq-a {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.28s var(--ease);
+    transition: grid-template-rows 0.3s var(--ease);
   }
   .faq-item.open .faq-a {
     grid-template-rows: 1fr;
@@ -97,10 +101,8 @@ const faqs = [
     color: var(--text-muted);
     font-size: 15.5px;
     line-height: 1.65;
-    /* padding collapses with the row; keep it inside the animated track */
-    padding-bottom: 0;
-    margin-bottom: 0;
-    transition: padding 0.28s var(--ease);
+    padding: 0 22px;
+    transition: padding 0.3s var(--ease);
   }
   .faq-item.open .faq-a > p {
     padding-bottom: 22px;

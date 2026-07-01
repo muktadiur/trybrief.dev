@@ -3,42 +3,46 @@
 
 <section class="manifesto">
   <div class="container">
-    <div class="shot reveal">
-      <div class="shot-bar"><span></span><span></span><span></span></div>
-      <img
-        src="/screenshot.png"
-        alt="Brief — daily checklist, notes, and history"
-        width="1400"
-        loading="eager"
-      />
+    <div class="shot-wrap reveal">
+      <div class="shot">
+        <img
+          src="/screenshot.png"
+          alt="Brief — daily checklist, notes, and history"
+          width="1400"
+          loading="eager"
+        />
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Screenshot frame */
-  .shot {
+  .shot-wrap {
+    position: relative;
     max-width: 1000px;
-    margin: 0 auto 40px;
+    margin: 0 auto;
+  }
+  /* soft ambient glow behind the frame */
+  .shot-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -8% -6% 6%;
+    background: radial-gradient(
+      60% 60% at 50% 30%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 70%
+    );
+    filter: blur(40px);
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  .shot {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
     overflow: hidden;
-  }
-  .shot-bar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
-  }
-  .shot-bar span {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--border-strong);
   }
   .shot img {
     width: 100%;
