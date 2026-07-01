@@ -1,0 +1,161 @@
+---
+---
+
+<section class="section showcase">
+  <div class="container">
+    <div class="row reveal">
+      <div class="copy">
+        <p class="eyebrow"><span class="dot"></span> Get paid</p>
+        <h2>Your log becomes the invoice.</h2>
+        <p class="body">
+          Tag a day to a client and Brief pulls that work straight into an invoice — dates, tasks,
+          and totals filled in for you. Each client keeps their own rate, currency, cadence, and
+          terms. Export a clean PDF and send.
+        </p>
+      </div>
+
+      <div class="visual">
+        <div class="mini invoice">
+          <div class="inv-strip"></div>
+          <div class="inv-body">
+            <div class="inv-top">
+              <span class="inv-brand">INVOICE</span>
+              <div class="inv-meta"><span>No. 1042</span><span>Jul 1, 2026</span></div>
+            </div>
+            <div class="inv-billto">
+              <span>Bill to</span>
+              <strong>Brief, LLC</strong>
+            </div>
+            <div class="inv-rows">
+              <div><span>Jun 3</span><span>Auth flow, API review</span><b>$270</b></div>
+              <div><span>Jun 11</span><span>Billing dashboard</span><b>$315</b></div>
+              <div><span>Jun 18</span><span>Invoicing polish</span><b>$225</b></div>
+            </div>
+            <div class="inv-total"><span>Total</span><strong>$810.00</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    border-top: 1px solid var(--border);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 56px;
+  }
+  .copy h2 {
+    margin-top: 16px;
+    font-size: clamp(26px, 3.6vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+  }
+  .copy .body {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 46ch;
+  }
+
+  .visual {
+    display: flex;
+    justify-content: center;
+  }
+  .mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    width: 100%;
+    max-width: 400px;
+  }
+  .inv-strip {
+    height: 8px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .inv-body {
+    padding: 24px;
+  }
+  .inv-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .inv-brand {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .inv-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .inv-billto {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .inv-billto span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+  }
+  .inv-billto strong {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .inv-rows {
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .inv-rows > div {
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .inv-rows b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .inv-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 16px;
+  }
+  .inv-total span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .inv-total strong {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

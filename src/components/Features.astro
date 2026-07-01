@@ -1,0 +1,89 @@
+---
+const features = [
+  {
+    title: "Daily checklist",
+    body: "Add, check off, drag to reorder. Unfinished tasks carry to tomorrow, keeping their original date.",
+  },
+  {
+    title: "Per-day notes",
+    body: "Context, blockers, and links, right next to the day's work.",
+  },
+  {
+    title: "Month report",
+    body: "Copy as Markdown, or export a clean PDF to hand off.",
+  },
+  {
+    title: "Invoicing",
+    body: "Turn a month into a client invoice — per-client rate, currency, cadence, and terms.",
+  },
+  {
+    title: "Earnings",
+    body: "Billable, hours, and trends — by month or financial year, with CSV export.",
+  },
+  {
+    title: "Local-first & private",
+    body: "One SQLite file on your machine. Optional at-rest encryption.",
+  },
+];
+---
+
+<section class="section features" id="features">
+  <div class="container">
+    <h2 class="reveal">What's inside</h2>
+    <div class="list">
+      {
+        features.map((f) => (
+          <div class="row reveal">
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    border-top: 1px solid var(--border);
+  }
+  .features > .container > h2 {
+    font-size: clamp(26px, 3.6vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    margin-bottom: 40px;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 48px;
+    row-gap: 0;
+  }
+  .row {
+    padding: 26px 0;
+    border-top: 1px solid var(--border);
+  }
+  .row h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .row p {
+    margin-top: 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 32ch;
+  }
+  @media (max-width: 900px) {
+    .list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

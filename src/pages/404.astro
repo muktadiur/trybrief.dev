@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Base title="Not found — Brief">
+  <Nav />
+  <main class="nf">
+    <div class="container nf-inner">
+      <p class="code">404</p>
+      <h1>This page rolled over and got lost.</h1>
+      <p class="sub">The page you're after doesn't exist — but your tasks are safe on your own machine.</p>
+      <a class="btn btn-primary" href="/">Back to home</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf {
+    min-height: 62vh;
+    display: flex;
+    align-items: center;
+  }
+  .nf-inner {
+    text-align: center;
+    padding: 80px 24px;
+  }
+  .code {
+    font-family: var(--mono);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .nf h1 {
+    margin-top: 14px;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .sub {
+    margin: 16px auto 30px;
+    max-width: 460px;
+    color: var(--text-muted);
+  }
+</style>

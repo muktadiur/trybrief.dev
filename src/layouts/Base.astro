@@ -1,0 +1,104 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Brief — a local-first daily work log for humans",
+  description = "A minimalist, local-first daily work log for humans. Log your day, roll unfinished tasks forward, and hand off a clean month report — or an invoice. No account, no cloud.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/brief-mark.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Brief" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Set theme before paint to avoid a flash of the wrong mode. -->
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("theme");
+        const system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = stored || system;
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Theme toggle
+      const root = document.documentElement;
+      const setTheme = (t: string) => {
+        root.dataset.theme = t;
+        localStorage.setItem("theme", t);
+      };
+      document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          setTheme(root.dataset.theme === "light" ? "dark" : "light"),
+        );
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // FAQ accordion
+      document.querySelectorAll<HTMLButtonElement>("[data-faq]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const open = item?.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(!!open));
+        });
+      });
+    </script>
+  </body>
+</html>
